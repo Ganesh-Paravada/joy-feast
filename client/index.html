@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joy Feast - Share Food, Spread Joy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="notification" class="notification"></div>
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#home" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    Joy Feast
+                </a>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#impact">Impact</a>
+                    <a href="#top-donors">Top Donors</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="auth-buttons">
+                    <div id="notificationBell" class="notification-bell hidden">
+                        <button id="notificationButton" class="icon-button" type="button" aria-label="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span id="notificationCount" class="notification-count hidden">0</span>
+                        </button>
+                        <div id="notificationPanel" class="notification-panel">
+                            <div class="notification-header">
+                                <h4>Notifications</h4>
+                                <button id="markAllRead" type="button">Mark all read</button>
+                            </div>
+                            <div id="notificationList" class="notification-list"></div>
+                        </div>
+                    </div>
+                    <button id="loginBtn" class="btn btn-secondary">Login</button>
+                    <button id="signupBtn" class="btn btn-primary">Sign Up</button>
+                    <button id="logoutBtn" class="btn btn-outline hidden">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Share Food, Spread Joy</h1>
+            <p>Connect surplus food with people and organizations that need it. Donate, request, and track impact in one place.</p>
+            <button id="heroSignupBtn" class="btn btn-primary">Get Started</button>
+        </div>
+    </section>
+
+    <main>
+        <section id="impact" class="stats-section">
+            <div class="container">
+                <h2>Our Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-utensils"></i>
+                        <h3 id="totalMealsSaved">0</h3>
+                        <p>Meals Saved from Waste</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="totalDonors">0</h3>
+                        <p>Active Donors</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h3 id="totalReceivers">0</h3>
+                        <p>Organizations Helped</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3 id="co2Reduced">0</h3>
+                        <p>KG of CO2 Reduced</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="top-donors" class="top-donors-section">
+            <div class="container">
+                <h2>Our Top Donors</h2>
+                <div id="topDonorsGrid" class="donors-grid"></div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard hidden">
+            <div class="container">
+                <div id="donorDashboard" class="hidden">
+                    <div class="dashboard-header">
+                        <div class="welcome-message">
+                            <h2>Welcome, <span id="donorName">Donor</span>!</h2>
+                            <p>Share your surplus food with those in need.</p>
+                        </div>
+                        <div class="tabs">
+                            <button class="tab active" data-tab="donate">Donate Food</button>
+                            <button class="tab" data-tab="history">Donation History</button>
+                        </div>
+                    </div>
+
+                    <div id="donateTab" class="tab-content">
+                        <div class="food-form">
+                            <h3>Share Food Details</h3>
+                            <form id="foodDonationForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="foodType">Kind of Food</label>
+                                        <select id="foodType" class="form-control" required>
+                                            <option value="">Select food type</option>
+                                            <option value="Vegetarian">Vegetarian</option>
+                                            <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                            <option value="Vegan">Vegan</option>
+                                            <option value="Bakery">Bakery</option>
+                                            <option value="Fruits">Fruits</option>
+                                            <option value="Vegetables">Vegetables</option>
+                                            <option value="Prepared Meals">Prepared Meals</option>
+                                            <option value="Dairy">Dairy</option>
+                                            <option value="Beverages">Beverages</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="foodQuantity">Quantity</label>
+                                        <input type="text" id="foodQuantity" class="form-control" placeholder="e.g., 5 plates, 2 kg" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="foodAddress">Pickup Address</label>
+                                    <textarea id="foodAddress" class="form-control" rows="3" placeholder="Enter full address" required></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiryDate">Expiry Date</label>
+                                        <input type="date" id="expiryDate" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="foodImageUrl">Food Picture URL</label>
+                                        <input type="url" id="foodImageUrl" class="form-control" placeholder="Optional image URL">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Share Food</button>
+                            </form>
+                        </div>
+
+                        <h3>Your Active Food Donations</h3>
+                        <div id="donorFoodList" class="food-grid"></div>
+                    </div>
+
+                    <div id="historyTab" class="tab-content hidden">
+                        <div class="donation-history">
+                            <h3>Your Donation History</h3>
+                            <div id="donationHistoryList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="receiverDashboard" class="hidden">
+                    <div class="dashboard-header">
+                        <div class="welcome-message">
+                            <h2>Welcome, <span id="receiverName">Receiver</span>!</h2>
+                            <p>Find available food donations for your organization.</p>
+                        </div>
+                        <div class="tabs">
+                            <button class="tab active" data-tab="receiverAvailable">Available Food</button>
+                            <button class="tab" data-tab="receiverHistory">My Requests</button>
+                        </div>
+                    </div>
+
+                    <div id="receiverAvailableTab" class="tab-content">
+                        <div class="search-filter">
+                            <input type="text" id="searchFood" class="form-control" placeholder="Search by food type or location">
+                            <select id="filterFood" class="form-control">
+                                <option value="">All Food Types</option>
+                                <option value="Vegetarian">Vegetarian</option>
+                                <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                <option value="Vegan">Vegan</option>
+                                <option value="Bakery">Bakery</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Prepared Meals">Prepared Meals</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Beverages">Beverages</option>
+                            </select>
+                        </div>
+
+                        <div class="map-section">
+                            <h3>Food Donations Near You</h3>
+                            <div id="map"></div>
+                        </div>
+
+                        <div id="receiverFoodList" class="food-grid"></div>
+                    </div>
+
+                    <div id="receiverHistoryTab" class="tab-content hidden">
+                        <div class="donation-history">
+                            <h3>Your Request History</h3>
+                            <div id="receiverHistoryList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Joy Feast</h2>
+                <button class="close-modal" type="button">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Login</button>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create an Account</h2>
+                <button class="close-modal" type="button">&times;</button>
+            </div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupRole">Role</label>
+                    <select id="signupRole" class="form-control" required>
+                        <option value="donor">Food Donor</option>
+                        <option value="receiver">Food Receiver</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Sign Up</button>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Joy Feast</h3>
+                    <p>A platform connecting food donors with organizations that serve people in need.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#impact">Impact</a>
+                    <a href="#top-donors">Top Donors</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Food Street, City, Country</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@joyfeast.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Joy Feast. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

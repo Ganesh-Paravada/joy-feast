@@ -1,0 +1,14 @@
+node_modules/
+npm-debug.log*
+
+.env
+.env.*
+!.env.example
+
+server/server.out.log
+server/server.err.log
+server/debug.out.log
+server/debug.err.log
+
+.DS_Store
+Thumbs.db

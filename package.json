@@ -1,0 +1,13 @@
+{
+  "name": "joy-feast",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npm start --prefix server",
+    "dev": "npm run dev --prefix server",
+    "install:server": "npm install --prefix server"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
